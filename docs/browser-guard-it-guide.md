@@ -1,9 +1,11 @@
 # Rolling out Axia Browser Guard: guide for IT
 
-> **Draft (MVP-2859).** Not linked from the Help Center yet. Three parts wait on work in progress
-> and are marked **To be completed**: where to get the extension (release pipeline, MVP-2857), its
-> fixed extension ID (MVP-2224), and whether employees sign in silently or with one click
-> (sign-in tests, MVP-2860). Everything else describes the product as it works today.
+> **Draft (MVP-2859).** Not linked from the Help Center yet. Four parts wait on work in progress
+> and are marked **To be completed**: addresses on your own domain (MVP-2951), where to get the
+> extension (release pipeline, MVP-2857), its fixed extension ID (MVP-2224), and whether employees
+> sign in silently or with one click (sign-in tests, MVP-2860). Everything else describes the
+> product as it works today. Before publishing: remove every Jira key, add the page to the
+> README's Contents and link it from the Help Center.
 
 Axia Browser Guard is a browser extension for Google Chrome and Microsoft Edge. It reports what
 employees send from the browser to web AI assistants and other sites (pastes, prompts, uploads)
@@ -19,10 +21,13 @@ Each browser then signs itself up with your company login. Nobody types or paste
 You need:
 
 - **Your Axia address.** The web address of your Axia dashboard, for example
-  `https://application-frontend.acme.axiasecurity.io`. The extension uses this one address for
-  everything. It must be reachable from employees' laptops (from the internet, or over your VPN if
-  your Axia dashboard is private), and it must be on `axiasecurity.io`: the extension refuses any
-  other domain.
+  `https://application-frontend.acme.axiasecurity.io` or `https://axia.acme.com`. The extension
+  uses this one address for everything. It must use `https` and be reachable from employees'
+  laptops (from the internet, or over your VPN if your Axia dashboard is private).
+
+  > **To be completed (MVP-2951):** today the extension accepts only addresses on
+  > `axiasecurity.io`. Addresses on your own domain, set through the managed settings in step 4,
+  > are being added; until then an installation on its own domain cannot use Browser Guard.
 - **Company login in Axia.** Your dashboard already signs people in with Microsoft Entra ID,
   Google Workspace or JumpCloud. Browser Guard uses the same sign-in.
 - **Your employees in Axia's directory.** A browser can only sign up for someone Axia knows
@@ -42,7 +47,7 @@ employee is.
 3. Copy the key now. Axia shows it once and keeps only a fingerprint.
 
 To replace it later, create the new key first, push it to browsers, then revoke the old one with a
-grace period (7 or 30 days) so both work in between. Browsers already signed up are not affected:
+grace period (7, 14 or 30 days; 14 is the default) so both work in between. Browsers already signed up are not affected:
 the key is only used when a browser signs up.
 
 ## Step 2. Let the extension use your company login
@@ -69,9 +74,11 @@ redirect address:
 > **To be completed (MVP-2860):** the platform type each provider needs (Entra: Web or single-page
 > application; Google: whether the existing web client accepts this address).
 
-Then send the extension ID to your Axia contact (or, if you run Axia yourself, set
-`BROWSER_GUARD_EXTENSION_IDS` on application-backend, as in the installation guide). Until it is
-set, Axia refuses every browser sign-up.
+Then send the extension ID to your Axia contact, who turns on browser sign-up for your
+installation. Until then, Axia refuses every browser sign-up.
+
+> **To be completed:** for installations you run yourself, where to set the extension ID
+> (`BROWSER_GUARD_EXTENSION_IDS` on application-backend) in your installation type's guide.
 
 ## Step 3. Install the extension on managed browsers
 
@@ -143,7 +150,7 @@ privacy notice your Axia contact can provide.
 | To | Do this |
 | --- | --- |
 | Stop one browser | **Browser installs** → **Revoke**. It stops reporting within a minute and does not sign itself up again. |
-| Stop an employee (leaver, investigation) | **Browser installs** → **Revoke**, and tick **Also switch off Browser Guard for <employee>**. Their browsers stop, and they cannot sign up again until an admin chooses **Allow again**. After that, a browser that was revoked needs the extension reinstalled to sign up again (to be improved, MVP-2943). Employees who leave are switched off automatically when the directory sync removes them. |
+| Stop an employee (leaver, investigation) | **Browser installs** → **Revoke**, and tick **Also switch off Browser Guard for <employee>**. Their browsers stop, and they cannot sign up again until an admin chooses **Allow again**. After that, a browser that was revoked needs the extension reinstalled to sign up again (this will be improved). Employees who leave are switched off automatically when the directory sync removes them. |
 | Stop new sign-ups | **Company key** → **Revoke**, now or after a grace period. |
 | Remove the extension | Take it out of `ExtensionInstallForcelist`. The browser uninstalls it at the next policy refresh. |
 
