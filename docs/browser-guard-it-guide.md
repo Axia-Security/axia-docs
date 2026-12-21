@@ -150,7 +150,7 @@ privacy notice your Axia contact can provide.
 | To | Do this |
 | --- | --- |
 | Stop one browser | **Browser installs** → **Revoke**. It stops reporting within a minute and does not sign itself up again. |
-| Stop an employee (leaver, investigation) | **Browser installs** → **Revoke**, and tick **Also switch off Browser Guard for <employee>**. Their browsers stop, and they cannot sign up again until an admin chooses **Allow again**. After that, the browsers that were switched off with them sign up again on their own, the next time each tries to report. A browser you revoked on its own, without ticking the box, stays off. Browsers switched off before Browser Guard <version> are an exception: they need the extension reinstalled to come back. Employees who leave are switched off automatically when the directory sync removes them. |
+| Stop an employee (leaver, investigation) | **Browser installs** → **Revoke**, and tick **Also switch off Browser Guard for <employee>**. Their browsers stop, and they cannot sign up again until an admin chooses **Allow again**. After that, the browsers that were switched off with them sign up again on their own, the next time each tries to report. A browser you revoked on its own, without ticking the box, stays off. Browsers switched off before this update are an exception: they need the extension reinstalled to come back. Employees who leave are switched off automatically when the directory sync removes them. |
 | Stop new sign-ups | **Company key** → **Revoke**, now or after a grace period. |
 | Remove the extension | Take it out of `ExtensionInstallForcelist`. The browser uninstalls it at the next policy refresh. |
 
