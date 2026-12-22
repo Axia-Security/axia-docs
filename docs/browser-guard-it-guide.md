@@ -1,8 +1,8 @@
 # Rolling out Axia Browser Guard: guide for IT
 
 > **Draft (MVP-2859).** Not linked from the Help Center yet. Four parts wait on work in progress
-> and are marked **To be completed**: addresses on your own domain (MVP-2951), where to get the
-> extension (release pipeline, MVP-2857), its fixed extension ID (MVP-2224), and whether employees
+> and are marked **To be completed**: addresses on your own domain (MVP-2951), the store listings
+> the extension installs from (MVP-2225), its fixed extension ID (MVP-2224), and whether employees
 > sign in silently or with one click (sign-in tests, MVP-2860). Everything else describes the
 > product as it works today. Before publishing: remove every Jira key, add the page to the
 > README's Contents and link it from the Help Center.
@@ -85,8 +85,19 @@ installation. Until then, Axia refuses every browser sign-up.
 Force-install the extension with the browser's standard policy, `ExtensionInstallForcelist`
 (Chrome and Edge), from your device management tool.
 
-> **To be completed (MVP-2857):** the store listing or update address to use in
-> `ExtensionInstallForcelist`, and the published file hashes for each release.
+Axia Browser Guard is installed from the **Chrome Web Store** for Chrome and from **Microsoft
+Edge Add-ons** for Edge. Axia does not provide a package to host yourself. Each entry in the
+policy is the extension ID followed by the store's update address:
+
+- Chrome: `<extension ID>;https://clients2.google.com/service/update2/crx`
+- Edge: `<extension ID>;https://edge.microsoft.com/extensionwebstorebase/v1/crx`
+
+**Network requirement.** Managed browsers download and update the extension from the store
+itself, so they must be able to reach the browser vendor's extension update and download servers
+(Google and Microsoft list them in their network guidance for managed browsers). A browser that
+can't reach its store can't install or update Axia Browser Guard, and there is no offline package.
+
+> **To be completed (MVP-2225):** the extension IDs, once the store listings are published.
 
 ## Step 4. Push the managed settings
 
