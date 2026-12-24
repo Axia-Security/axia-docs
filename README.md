@@ -32,10 +32,12 @@ There is no build tooling in the repo: GitHub Pages runs its standard Jekyll bui
 | Slack setup | [`docs/slack-setup-guide.html`](docs/slack-setup-guide.html) | Creating the Axia Security Slack app and connecting it |
 | Claude Code setup | [`docs/claude-code-setup-guide.html`](docs/claude-code-setup-guide.html) | Deploying the Claude Code prompt hook |
 | Cursor setup | [`docs/cursor-setup-guide.html`](docs/cursor-setup-guide.html) | Deploying the Cursor prompt hook |
+| Google Antigravity setup | [`docs/antigravity-setup-guide.html`](docs/antigravity-setup-guide.html) | Pushing the Antigravity prompt hook installer |
 
 Other files:
 
 - [`docs/assets/help.css`](docs/assets/help.css): shared styling.
+- [`docs/assets/antigravity/`](docs/assets/antigravity/): the two installers the Antigravity setup guide links to. They are copies of `install.sh` and `install.ps1` in the core repo (`clients/channels-hook/antigravity/`): replace both when those change, and do not edit them here.
 - [`docs/CNAME`](docs/CNAME): custom domain for GitHub Pages. Do not remove it.
 
 ## Site structure
@@ -63,6 +65,7 @@ flowchart LR
         slack["Slack<br/>slack-setup-guide.html"]
         claudecode["Claude Code<br/>claude-code-setup-guide.html"]
         cursor["Cursor<br/>cursor-setup-guide.html"]
+        antigravity["Google Antigravity<br/>antigravity-setup-guide.html"]
     end
 
     home --> product
