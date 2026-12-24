@@ -230,7 +230,7 @@
 
 <div class="card warning">
   <div class="card-title">The secret is shown once</div>
-  <p>Save the Webhook Secret in your password manager now. If you lose it, open the connection on the Connect page and click <strong>Regenerate secret</strong>, then put the new secret in the installer and push it again: the old secret stops working.</p>
+  <p>Save the Webhook Secret in your password manager now. If you lose it, open the connection on the Connect page and click <strong>Regenerate secret</strong>, then put the new secret in the installer and push it again: the old secret stops working. The installer stores it in a file on each machine; step 4 says who can read it.</p>
 </div>
 
 <hr>
@@ -299,6 +299,8 @@ omer: no change
 builder: skipped, the account cannot write its home folder</code></pre>
 
 <p><code>installed</code> and <code>no change</code> mean the hook is in place; a lower-case <code>skipped</code> is not an error. A line in capitals (<code>SKIPPED</code> or <code>FAILED</code>) gives the reason and makes the exit code <code>1</code>: see <a href="#troubleshooting">Troubleshooting</a>.</p>
+
+<p>As root, the installer stores the Webhook URL and Secret in <code>/opt/axia/antigravity-hook/config.json</code>. Every account on the machine can read this file, because each user's hook reads it. The secret can only send prompts to this connection; it gives no access to data in Axia. To replace it, regenerate it on the Connect page and push the installer again.</p>
 
 <h3>Windows</h3>
 
