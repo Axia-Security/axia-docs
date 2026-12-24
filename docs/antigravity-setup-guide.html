@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Antigravity Setup Guide for Axia</title>
+<style>
+  :root {
+    --bg-dark: #1a1a2e;
+    --bg-medium: #16213e;
+    --bg-card: #1f2b4d;
+    --accent-blue: #00b4d8;
+    --accent-teal: #00c9a7;
+    --white: #ffffff;
+    --light-gray: #bbbbcc;
+    --orange: #ff6b35;
+    --red: #ef476f;
+    --green: #06d6a0;
+    --yellow: #ffd166;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-dark);
+    color: var(--light-gray);
+    line-height: 1.6;
+    padding: 0;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 40px 32px; }
+  h1 {
+    font-size: 2.2rem;
+    color: var(--white);
+    margin-bottom: 8px;
+    border-bottom: 3px solid var(--accent-blue);
+    padding-bottom: 12px;
+  }
+  h1 + p { color: var(--accent-blue); font-size: 1.1rem; margin-bottom: 32px; }
+  h2 {
+    font-size: 1.5rem;
+    color: var(--white);
+    margin-top: 48px;
+    margin-bottom: 16px;
+    padding-left: 12px;
+    border-left: 4px solid var(--accent-blue);
+  }
+  h3 {
+    font-size: 1.15rem;
+    color: var(--accent-teal);
+    margin-top: 24px;
+    margin-bottom: 10px;
+  }
+  p { margin-bottom: 12px; }
+  ol, ul { margin-left: 24px; margin-bottom: 16px; }
+  li { margin-bottom: 6px; }
+  a { color: var(--accent-blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  strong { color: var(--white); }
+  code {
+    background: var(--bg-medium);
+    color: var(--accent-teal);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.92em;
+    font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+  }
+  pre {
+    background: var(--bg-medium);
+    border: 1px solid #2a3a5c;
+    border-radius: 8px;
+    padding: 16px 20px;
+    overflow-x: auto;
+    margin-bottom: 16px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+  pre code { background: none; padding: 0; color: var(--light-gray); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    font-size: 0.92rem;
+  }
+  th {
+    background: #0d476e;
+    color: var(--white);
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+  }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #2a3a5c;
+  }
+  tr:nth-child(even) td { background: var(--bg-medium); }
+  tr:nth-child(odd) td { background: var(--bg-card); }
+  .card {
+    background: var(--bg-medium);
+    border: 1px solid #2a3a5c;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+  }
+  .card.warning {
+    border-color: var(--orange);
+    background: #2d1a0f;
+  }
+  .card.success {
+    border-color: var(--green);
+    background: #0a2a1f;
+  }
+  .card.info {
+    border-color: var(--accent-blue);
+  }
+  .card-title {
+    color: var(--white);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .env-block {
+    background: #0d1b2a;
+    border: 2px solid var(--accent-blue);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin: 20px 0;
+  }
+  .env-block h3 { color: var(--accent-blue); margin-top: 0; }
+  .checklist { list-style: none; margin-left: 0; }
+  .checklist li {
+    padding: 8px 0 8px 28px;
+    position: relative;
+  }
+  .checklist li::before {
+    content: '\2610';
+    position: absolute;
+    left: 0;
+    color: var(--accent-blue);
+    font-size: 1.1em;
+  }
+  .step-num {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    background: var(--accent-blue);
+    color: var(--bg-dark);
+    border-radius: 50%;
+    text-align: center;
+    line-height: 32px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  .btn {
+    display: inline-block;
+    background: var(--accent-blue);
+    color: var(--bg-dark);
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 6px;
+    margin: 4px 0 8px;
+  }
+  .btn:hover { text-decoration: none; filter: brightness(1.1); }
+  hr {
+    border: none;
+    border-top: 1px solid #2a3a5c;
+    margin: 40px 0;
+  }
+  @media print {
+    body { background: #fff; color: #333; }
+    .container { max-width: 100%; }
+    h1 { color: #111; border-color: #0078d4; }
+    h2 { color: #111; border-color: #0078d4; }
+    h3 { color: #0078d4; }
+    code { background: #f0f0f0; color: #0078d4; }
+    pre { background: #f5f5f5; border-color: #ddd; }
+    pre code { color: #333; }
+    th { background: #0078d4; }
+    td { border-color: #ddd; }
+    tr:nth-child(even) td { background: #f9f9f9; }
+    tr:nth-child(odd) td { background: #fff; }
+    .card { border-color: #ddd; background: #f9f9f9; }
+    .card.warning { border-color: #e67e22; background: #fef5ec; }
+    .card.success { border-color: #27ae60; background: #eafaf1; }
+    .env-block { border-color: #0078d4; background: #f0f7ff; }
+    strong { color: #111; }
+    a { color: #0078d4; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Google Antigravity Setup Guide</h1>
+<p>Send the prompts your developers type to the Google Antigravity agent to your organization's Axia deployment, so sensitive data pasted into an AI coding agent is detected.</p>
+
+<div class="card info">
+  <div class="card-title">What you'll have at the end</div>
+  <p>A <strong>hook</strong> on each developer machine that forwards every prompt typed in Antigravity to your organization's Axia deployment, and nowhere else. It is installed by one script that holds the <strong>Webhook URL</strong> and <strong>Webhook Secret</strong> you get on the <strong>Connect</strong> page in Axia.</p>
+</div>
+
+<h2>Prerequisites</h2>
+<ul>
+  <li>An Antigravity version with hooks support</li>
+  <li><strong>Python 3</strong> (3.6 or later, standard library only, nothing to install). On <strong>macOS</strong>: <code>/usr/bin/python3</code>, which comes with Apple's command line developer tools, or Python from python.org. On <strong>Linux</strong>: <code>/usr/bin/python3</code> or <code>/usr/local/bin/python3</code></li>
+  <li>On <strong>Windows</strong>: Python from <a href="https://www.python.org/downloads/windows/" target="_blank" rel="noopener noreferrer">python.org</a>, so that <code>py -3 --version</code> works in a new terminal. With the classic installer, keep its <code>py</code> launcher option; with the new Python install manager, install a Python too (<code>py install 3</code>)</li>
+  <li>The machines can reach your Axia Webhook URL over HTTPS (directly, or through your VPN)</li>
+  <li>A device-management tool (Jamf, Kandji, Intune, JumpCloud, Ansible…) that can run a script on a schedule: <strong>as root</strong> on macOS and Linux, <strong>as the signed-in user</strong> on Windows</li>
+</ul>
+
+<div class="card warning">
+  <div class="card-title">Tell your developers</div>
+  <p>Capturing prompts is monitoring of what employees type. Treat it as a policy and consent matter, and tell developers before you turn it on.</p>
+</div>
+
+<hr>
+
+<h2><span class="step-num">1</span> Connect Antigravity in Axia</h2>
+
+<ol>
+  <li>In Axia, open <strong>Connect</strong> and find <strong>Antigravity</strong> under <strong>AI Coding Agents</strong>.</li>
+  <li>Click <strong>Connect</strong>.</li>
+  <li>Axia shows a <strong>Webhook URL</strong> and a <strong>Webhook Secret</strong>. Copy both.</li>
+</ol>
+
+<table>
+  <tr><th>Value to copy</th><th>Looks like</th></tr>
+  <tr><td><strong>Webhook URL</strong></td><td><code>https://&lt;your-axia-host&gt;/api/v1/webhooks/antigravity</code></td></tr>
+  <tr><td><strong>Webhook Secret</strong></td><td>A long random string</td></tr>
+</table>
+
+<div class="card warning">
+  <div class="card-title">The secret is shown once</div>
+  <p>Save the Webhook Secret in your password manager now. If you lose it, open the connection on the Connect page and click <strong>Regenerate secret</strong>, then put the new secret in the installer and push it again: the old secret stops working.</p>
+</div>
+
+<hr>
+
+<h2><span class="step-num">2</span> Check the Webhook URL is reachable</h2>
+
+<p>From a developer machine, send a test prompt. Replace the two values with yours:</p>
+
+<pre><code>curl -i -X POST "https://&lt;your-axia-host&gt;/api/v1/webhooks/antigravity" \
+  -H "Content-Type: application/json" \
+  -H "X-Webhook-Secret: &lt;webhook-secret&gt;" \
+  -d '{"event":"user_prompt_submit","timestamp":"2026-01-01T00:00:00Z","project_dir":"/tmp",
+       "data":{"user_prompt":"Axia connectivity test","session_id":"setup-test","prompt_id":"1","user":"you@yourcompany.com"}}'</code></pre>
+
+<p>You should get <code>HTTP 202</code> with <code>"status":"accepted"</code>. If not, see <a href="#troubleshooting">Troubleshooting</a>.</p>
+
+<hr>
+
+<h2><span class="step-num">3</span> Put the two values in the installer</h2>
+
+<p>Download the installer for each system you have:</p>
+
+<p>
+  <a class="btn" href="assets/antigravity/install.sh" download>install.sh (macOS, Linux)</a>
+  <a class="btn" href="assets/antigravity/install.ps1" download>install.ps1 (Windows)</a>
+</p>
+
+<p>Open it in a text editor and fill in the two values at the top, between the single quotes. Keep the quotes.</p>
+
+<h3>macOS and Linux</h3>
+<p>In <code>install.sh</code>:</p>
+<pre><code>WEBHOOK_URL='https://&lt;your-axia-host&gt;/api/v1/webhooks/antigravity'
+WEBHOOK_SECRET='&lt;webhook-secret&gt;'
+ACTION=install</code></pre>
+
+<h3>Windows</h3>
+<p>In <code>install.ps1</code>:</p>
+<pre><code>$WebhookUrl = 'https://&lt;your-axia-host&gt;/api/v1/webhooks/antigravity'
+$WebhookSecret = '&lt;webhook-secret&gt;'
+$Action = 'install'</code></pre>
+
+<p>Leave the third line as it is: it is there for <a href="#uninstall">uninstalling</a>. The installer refuses to run with the placeholders still in place.</p>
+
+<hr>
+
+<h2><span class="step-num">4</span> Deploy the hook</h2>
+
+<p>Antigravity has no hooks location that only an admin can change, so the installer adds one entry, <code>axia-prompt-capture</code>, to each user's hooks file (<code>~/.gemini/config/hooks.json</code>) and keeps the other hooks in it. A user can delete that entry: the <strong>daily</strong> run puts it back.</p>
+
+<table>
+  <tr><th>Scope</th><th>Run the installer</th><th>Use for</th></tr>
+  <tr><td>Every user of the machine (Windows: the signed-in user)</td><td>Your device-management tool, on a daily schedule</td><td>Fleet rollout by MDM</td></tr>
+  <tr><td>One user (macOS, Linux)</td><td><code>sh install.sh</code> as that user, and <code>sh install.sh --uninstall</code> as that user before the rollout as root</td><td>Testing on one machine</td></tr>
+</table>
+
+<h3>macOS and Linux</h3>
+
+<p>Run the file <strong>as root</strong> from your tool, not by hand in a terminal:</p>
+
+<pre><code>sh install.sh</code></pre>
+
+<p>It prints one line per account:</p>
+
+<pre><code>dana: installed
+omer: no change
+builder: skipped, the account cannot write its home folder</code></pre>
+
+<p><code>installed</code> and <code>no change</code> mean the hook is in place; a lower-case <code>skipped</code> is not an error. A line in capitals (<code>SKIPPED</code> or <code>FAILED</code>) gives the reason and makes the exit code <code>1</code>: see <a href="#troubleshooting">Troubleshooting</a>.</p>
+
+<h3>Windows</h3>
+
+<div class="card info">
+  <div class="card-title">Start with one machine</div>
+  <p>Try the installer on one machine before a wider rollout. We ran it on Windows 11 with Windows PowerShell 5.1.</p>
+</div>
+
+<p>Run the file <strong>as the signed-in user</strong>, with Windows PowerShell (<code>powershell.exe</code>, not PowerShell 7):</p>
+
+<pre><code>powershell.exe -NoProfile -ExecutionPolicy Bypass -File install.ps1</code></pre>
+
+<p>As SYSTEM it changes nothing and says so. On a shared machine each user gets the hook on a scheduled run while signed in.</p>
+
+<p>From each vendor's documentation, not run by us:</p>
+<ul>
+  <li><strong>Microsoft Intune:</strong> a <a href="https://learn.microsoft.com/en-us/intune/device-management/tools/deploy-remediations" target="_blank" rel="noopener noreferrer">Remediations</a> script package with <code>install.ps1</code> as the <strong>detection script</strong>, no remediation script, <strong>Run this script using the logged-on credentials</strong> set to <strong>Yes</strong>, <strong>Enforce script signature check</strong> set to <strong>No</strong>, and a <strong>Daily</strong> schedule. A <a href="https://learn.microsoft.com/en-us/intune/device-management/tools/run-powershell-scripts-windows" target="_blank" rel="noopener noreferrer">platform script</a> with the same two settings is not run again unless the script changes, so it does not put a deleted hook back.</li>
+  <li><strong>JumpCloud:</strong> it runs Windows commands as SYSTEM, which the installer refuses; <a href="https://jumpcloud.com/support/get-started-commands" target="_blank" rel="noopener noreferrer">its documentation</a> points to the template "Windows - Run As Signed In User Template", with which it <a href="https://jumpcloud.com/support/use-a-command-template-to-add-a-printer-on-windows-devices" target="_blank" rel="noopener noreferrer">does not return the command's output</a>.</li>
+</ul>
+
+<h3 id="uninstall">Uninstall</h3>
+
+<p>Stop the schedule first, or the next run puts the hook back. Then push the file with the third line changed to <code>ACTION=uninstall</code> (<code>$Action = 'uninstall'</code> on Windows), or run it with <code>--uninstall</code> (<code>-Uninstall</code> on Windows). As root it removes the hook for every user; on Windows, for the account that runs it.</p>
+
+<h3 id="identity">Which user is the prompt attributed to?</h3>
+<p>The hook works out the developer's identity in this order:</p>
+<ol>
+  <li>The <code>AXIA_USER_EMAIL</code> environment variable, if set</li>
+  <li>The developer's <code>git config user.email</code></li>
+  <li>The operating system login name</li>
+</ol>
+<p>The installer does not set <code>AXIA_USER_EMAIL</code>. Set it for the user's login session, so Antigravity sees it when it starts.</p>
+
+<hr>
+
+<h2><span class="step-num">5</span> Verify</h2>
+<ol>
+  <li>On a machine with the hook, quit and reopen Antigravity, then send any prompt to the agent. The same text sent twice in a row in one conversation arrives once.</li>
+  <li>In Axia, the Antigravity connection on the Connect page shows a recent event. A prompt containing test sensitive data (for example a fake card number) should open a case.</li>
+</ol>
+
+<hr>
+
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+  <tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
+  <tr><td>Test returns <code>404</code> Unknown source</td><td>Antigravity is not connected in Axia, or the URL is wrong</td><td>Connect Antigravity (step 1) and copy the Webhook URL exactly</td></tr>
+  <tr><td>Test returns <code>401</code></td><td>Wrong or missing secret</td><td>Paste the secret again, or regenerate it, put it in the installer and push it again</td></tr>
+  <tr><td>Test times out</td><td>The machine can't reach Axia</td><td>Check VPN, proxy and firewall rules for the Axia host</td></tr>
+  <tr><td>Installer prints <code>SKIPPED, no usable Python 3</code></td><td>No Python the installer accepts; on Windows, no <code>py</code> launcher, or the Python install manager with no Python yet (<code>py install 3</code>)</td><td>Install Python 3 (see Prerequisites) and run the installer again</td></tr>
+  <tr><td>Installer prints <code>hooks.json is not valid JSON</code>, <code>could not be read or written</code> or (Windows) <code>is a link</code></td><td>The installer leaves such a file as it is</td><td>Fix or remove that user's <code>~/.gemini/config/hooks.json</code> and run the installer again</td></tr>
+  <tr><td>Windows installer prints <code>Nothing was changed…</code> or <code>Run this script with Windows PowerShell 5.1</code></td><td>It ran as SYSTEM, or with PowerShell 7 (<code>pwsh.exe</code>)</td><td>Run it as the signed-in user, with <code>powershell.exe</code> (step 4)</td></tr>
+  <tr><td>The test in step 2 works, but no prompts arrive from a machine</td><td>The hook is not installed for that user, Antigravity has not loaded it, or the installer holds another URL or an old secret</td><td>Look for <code>axia-prompt-capture</code> in that user's <code>hooks.json</code>, compare <code>config.json</code> in <code>/opt/axia/antigravity-hook/</code> (Windows: <code>%USERPROFILE%\.axia\antigravity-hook\</code>) with the Connect page, quit and reopen Antigravity</td></tr>
+  <tr><td>The hook is installed and still nothing arrives</td><td>Python does not trust the certificate it is shown, and the hook fails silently</td><td>Run the check below. For python.org Python on macOS, run its <code>Install Certificates.command</code>; for a proxy that inspects TLS, add its certificate to those Python trusts</td></tr>
+  <tr><td>Prompts are attributed to a login name, not an email</td><td>No <code>AXIA_USER_EMAIL</code> and no git email</td><td>Set <code>AXIA_USER_EMAIL</code> or the developer's git email</td></tr>
+</table>
+
+<p>To check that Python can reach Axia, run this as the user, with the Python named in that user's <code>hooks.json</code> (on Windows the line starts with <code>py -3 -I -c</code>):</p>
+
+<pre><code>/usr/bin/python3 -I -c "import sys, urllib.request as r, urllib.error as e; sys.excepthook = lambda t, v, b: print('TLS works' if issubclass(t, e.HTTPError) else 'FAILED: ' + str(v)); r.urlopen('https://&lt;your-axia-host&gt;/', timeout=5); print('TLS works')"</code></pre>
+
+<p><code>CERTIFICATE_VERIFY_FAILED</code> is the certificate problem above; any other <code>FAILED</code> line is a network or address problem.</p>
+
+<hr>
+
+<h2>Verification Checklist</h2>
+
+<ul class="checklist">
+  <li>Antigravity connected on the Axia <strong>Connect</strong> page</li>
+  <li><strong>Webhook URL</strong> and <strong>Webhook Secret</strong> saved in your password manager</li>
+  <li>Test <code>curl</code> from a developer machine returns <code>202</code></li>
+  <li>Developers informed that prompts are monitored</li>
+  <li>The two values filled in at the top of the installer</li>
+  <li>The installer runs on a schedule: as root on macOS and Linux, as the signed-in user on Windows</li>
+  <li>The installer's output shows <code>installed</code> or <code>no change</code> for your developers, and no line in capitals</li>
+  <li>A test prompt shows up in Axia</li>
+</ul>
+
+<hr>
+
+</div>
+</body>
+</html>
